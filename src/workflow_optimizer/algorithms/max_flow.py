@@ -14,7 +14,7 @@ class FlowEdge:
 
     Attributes:
         target: id of the target vertex
-        capacity: capacity / weight of this edge
+        capacity: capacity of this edge
         backward_index: index to find the corresponding backward residual edge of this edge  
         in the adjacency list of the target vertex. The backward residual edge can always be 
         accessed at graph[target][edge.backward_index]. 
@@ -39,16 +39,32 @@ class ResidualEdge:
     capacity: int
     backward_index: int
 
+
+@dataclass(frozen=True, slots=True)
+class FlowResult: 
+    """
+    Tracks the outcome and total flow allocation of a max flow solution.
+
+    Attributes:
+        value: the final max flow value
+        edge_flows: a tuple of flows on each edge. For edge i, edge_flows[i] contains its final flow value
+    """
+    value: int
+    edge_flows: tuple[int] 
+    
+
 class FlowGraph:
     """
     Represents a graph G = (V, E, w) satisfying the flow properties as an adjacency list.
     """
     # Private attributes: 
-    # _graph: the adjacency list representing this graph
+    # _graph: the adjacency list representing this graph and their initially 0-capacity reverse edges
     # _vertex_count: the quantity of vertexes
+    # _forward_edges: the list of all original forward edges on this graph
 
     _graph: list[list[FlowEdge]]
     _vertex_count: int 
+    _forward_edges: list[tuple[int, int]] 
 
     def __init__(self, vertex_count: int) -> None:
         self._vertex_count = vertex_count 
@@ -59,8 +75,13 @@ class FlowGraph:
             [] for i in range(vertex_count)
         ]
 
-    def add_edge(self, source: int, target: int, capacity: int) -> None:
-        """Add an edge to this graph between vertecies source and target."""
+        self._forward_edges = []
+
+    def add_edge(self, source: int, target: int, capacity: int) -> int:
+        """Add an edge to this graph between vertecies source and target and return 
+        its index in the list of original forward edges."""
+        forward_index = len(self._graph[source]) 
+
         if not (0 <= source < self._vertex_count and
                 0 <= target < self._vertex_count):
             raise ValueError("FlowGraph: Invalid vertex ID.")
@@ -76,6 +97,13 @@ class FlowGraph:
 
         self._graph[source].append(forward)
         self._graph[target].append(back)
+
+        # Keep track of this edge in the list of original forward edges.
+        edge_id = len(self._forward_edges)
+        self._forward_edges.append((source, forward_index))
+
+        return edge_id
+
 
     @classmethod
     def build_from_edges(cls, vertex_count: int, edges: list[tuple[int, int, int]]) -> "FlowGraph":
@@ -130,8 +158,8 @@ class FlowGraph:
 
         return None
 
-    def max_flow(self, source: int, sink: int) -> int:
-        """Return the max-flow value |f| of this flow graph using Edmonds-Karp."""
+    def max_flow(self, source: int, sink: int) -> FlowResult:
+        """Return the max-flow value |f| and the edge flows of this flow graph using Edmonds-Karp."""
         if source == sink:
             raise ValueError("FlowGraph: Source and sink must be different vertices.")
         if not (0 <= source < self._vertex_count and
@@ -171,4 +199,12 @@ class FlowGraph:
 
             flow_value += bottleneck 
 
-        return flow_value  
+        edge_flows = tuple(
+            self._graph[u][i].capacity - residual[u][i].capacity
+            for u, i in self._forward_edges
+        )
+
+        return FlowResult(
+            value=flow_value,
+            edge_flows=edge_flows
+        )  
