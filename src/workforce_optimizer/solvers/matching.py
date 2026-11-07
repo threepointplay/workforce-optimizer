@@ -42,7 +42,7 @@ class FlowMatchingSolver(SchedulingSolver):
         # Track the original edge IDs in the form edge_id : (employee_id, shift_id)
         original_edge_ids: dict[int, tuple[str, str]] = {}
         for employee in employees:
-            for shift_id in sorted(employee.avaliable_shifts):
+            for shift_id in sorted(employee.available_shifts):
                 edge_id = graph.add_edge(
                     employee_vertex_ids[employee.id],
                     shift_vertex_ids[shift_id],

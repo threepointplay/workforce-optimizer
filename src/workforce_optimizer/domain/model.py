@@ -16,7 +16,7 @@ class Employee:
         avaliable_shift_ids: the ids of all shifts this employee is able to work 
     """
     id: str 
-    avaliable_shifts: frozenset[str]
+    available_shifts: frozenset[str]
 
     def __post_init__(self) -> None:
         if not self.id.strip():
@@ -101,6 +101,6 @@ class SchedulingProblem:
         # Check that each employee's avaliable shifts are shifts that exist
         exist_shifts = set(shift_ids)
         for employee in self.employees:
-            set_difference = employee.avaliable_shifts - exist_shifts 
+            set_difference = employee.available_shifts - exist_shifts 
             if set_difference: 
                 raise InvalidProblemError("Employees cannot be avaliable for shifts that do not exist")
