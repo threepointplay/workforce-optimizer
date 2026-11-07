@@ -1,5 +1,5 @@
 import pytest
-from src.workflow_optimizer.algorithms.max_flow import FlowGraph 
+from workforce_optimizer.algorithms.max_flow import FlowGraph 
 
 def test_single_edge() -> None:
     graph = FlowGraph.build_from_edges(

@@ -12,7 +12,7 @@ class Employee:
     Represents an employee working in the workforce. 
 
     Attributes: 
-        id: the unique number >= 0 identifying this employee
+        id: the unique identifier identifying this employee
         avaliable_shift_ids: the ids of all shifts this employee is able to work 
     """
     id: str 
@@ -28,7 +28,7 @@ class Shift:
     Represents a single shift which needs employees to be scheduled to meet its staffing capacity.
 
     Attributes:
-        id: the unique number >= identifying this shift
+        id: the unique identifier identifying this shift
         required_staff: the required amount of staff for this shift
     """
     id: str

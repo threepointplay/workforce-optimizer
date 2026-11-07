@@ -50,7 +50,7 @@ class FlowResult:
         edge_flows: a tuple of flows on each edge. For edge i, edge_flows[i] contains its final flow value
     """
     value: int
-    edge_flows: tuple[int] 
+    edge_flows: tuple[int, ...] 
     
 
 class FlowGraph:
