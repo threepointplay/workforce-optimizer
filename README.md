@@ -1,6 +1,36 @@
 # Workforce Optimizer
 
-Workforce Optimizer assigns available employees to shifts and maximizes the number of staffing positions filled. It exposes a custom network-flow solver and a PuLP/HiGHS mixed-integer solver through the same Python service and FastAPI endpoints. The service independently checks every schedule it returns.
+**Better shift coverage. Fewer scheduling conflicts. Two ways to find the best assignment.**
+
+Workforce Optimizer is a Python scheduling engine that turns employee availability and staffing requirements into actionable shift assignments. It tackles the same operational goal with two complementary approaches: a **from-scratch Edmonds–Karp max-flow solver** for matching and a **mixed-integer linear programming (MILP) solver** for richer scheduling constraints. A typed **FastAPI** service exposes the solvers through a consistent interface, and independent validation checks the schedules they produce.
+
+**Built with:** Python · Edmonds–Karp · PuLP / HiGHS · FastAPI · Pydantic · pytest
+
+## What it does
+
+- **Maximizes coverage:** fills as many requested staffing positions as the available employees and constraints permit.
+- **Handles real scheduling constraints:** the MILP model supports multiple shifts per employee, overlapping-shift restrictions, and assignment preferences.
+- **Uses the right solver for the problem:** custom network flow for one-shift matching, MILP for more expressive scheduling.
+- **Separates optimization from application logic:** solvers share a service interface; the API does not need to know how a schedule was computed.
+- **Verifies results independently:** assignment feasibility and reported staffing metrics are checked outside the solvers.
+- **Offers a practical interface:** documented HTTP endpoints, solver discovery, configurable problem limits, and bounded execution.
+
+## How it works
+
+```mermaid
+flowchart TB
+    C[API client] --> A[FastAPI]
+    A --> S[Scheduling service]
+    S --> D{Selected solver}
+    D --> F[Max-flow matching]
+    D --> M[MILP scheduling]
+    F --> E[Custom Edmonds–Karp]
+    M --> H[PuLP + HiGHS]
+    E --> V[Independent schedule validation]
+    H --> V
+    V --> R[Assignments, coverage and solver status]
+    R --> A
+```
 
 | Solver | Use it for | Objective |
 | --- | --- | --- |
