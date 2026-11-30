@@ -1,8 +1,9 @@
-from abc import ABC, abstractmethod
-from workforce_optimizer.domain.model import SchedulingProblem, Schedule 
+from abc import abstractmethod
+
+from workforce_optimizer.domain.model import Schedule, SchedulingProblem
 
 
-class SchedulingSolver():
+class SchedulingSolver:
     """
     Interface for all workforce scheduling algorithms.
     """

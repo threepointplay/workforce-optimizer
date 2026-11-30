@@ -1,10 +1,9 @@
 
 from workforce_optimizer.domain.model import (
     Employee,
-    Shift,
     SchedulingProblem,
+    Shift,
 )
-
 from workforce_optimizer.solvers.matching import (
     FlowMatchingSolver,
 )

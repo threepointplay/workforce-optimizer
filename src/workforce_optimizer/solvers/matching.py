@@ -1,6 +1,6 @@
 from workforce_optimizer.algorithms.max_flow import FlowGraph
 from workforce_optimizer.application.interfaces import SchedulingSolver
-from workforce_optimizer.domain.model import SchedulingProblem, Schedule, EmployeeAssignment
+from workforce_optimizer.domain.model import EmployeeAssignment, Schedule, SchedulingProblem
 
 
 class FlowMatchingSolver(SchedulingSolver): 

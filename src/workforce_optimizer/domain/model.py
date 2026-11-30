@@ -3,6 +3,7 @@ Read-only domain objects.
 """
 from dataclasses import dataclass
 
+
 class InvalidProblemError(ValueError):
     """Input problem violates a domain invariant."""
 

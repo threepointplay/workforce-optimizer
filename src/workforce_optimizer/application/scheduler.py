@@ -1,5 +1,6 @@
-from workforce_optimizer.solvers.matching import SchedulingSolver 
-from workforce_optimizer.domain.model import SchedulingProblem, Schedule 
+from workforce_optimizer.domain.model import Schedule, SchedulingProblem
+from workforce_optimizer.solvers.matching import SchedulingSolver
+
 
 class SchedulingService: 
     def __init__(self, solver: SchedulingSolver) -> None: 
