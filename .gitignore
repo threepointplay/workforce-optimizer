@@ -6,12 +6,17 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .coverage
+.coverage.*
 htmlcov/
+.hypothesis/
+.tox/
+.nox/
 
 # Packaging and build artifacts
 build/
 dist/
 *.egg-info/
+/benchmark-results.csv
 
 # Virtual environments
 .venv/

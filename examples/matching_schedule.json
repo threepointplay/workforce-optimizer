@@ -1,0 +1,5 @@
+{
+  "solver": "max_flow",
+  "employees": [{"id": "alice", "available_shifts": ["opening"]}],
+  "shifts": [{"id": "opening", "required_staff": 2}]
+}

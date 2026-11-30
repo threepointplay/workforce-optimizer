@@ -1,0 +1,20 @@
+{
+  "solver": "milp",
+  "employees": [
+    {"id": "amina", "available_shifts": ["sat-reception", "sat-walk-in", "sun-reception"], "max_shifts": 2, "preferences": {"sat-walk-in": 1, "sun-reception": 4}},
+    {"id": "ben", "available_shifts": ["sat-triage", "sat-triage-late", "sun-triage"], "max_shifts": 2, "preferences": {"sat-triage": 3, "sat-triage-late": 2}},
+    {"id": "chen", "available_shifts": ["sat-triage", "sat-walk-in", "sun-triage"], "max_shifts": 2, "preferences": {"sat-triage": 4}},
+    {"id": "dani", "available_shifts": ["sat-reception", "sat-triage-late"], "max_shifts": 2},
+    {"id": "emilio", "available_shifts": ["sat-triage-late", "sat-walk-in", "sun-triage"], "max_shifts": 2, "preferences": {"sat-walk-in": -2}},
+    {"id": "fatima", "available_shifts": ["sat-reception", "sat-walk-in", "sun-reception"], "max_shifts": 2, "preferences": {"sat-walk-in": 3}},
+    {"id": "grace", "available_shifts": ["sat-walk-in", "sun-reception"], "max_shifts": 2}
+  ],
+  "shifts": [
+    {"id": "sat-reception", "required_staff": 2, "start": "2026-01-10T08:00:00-05:00", "end": "2026-01-10T12:00:00-05:00"},
+    {"id": "sat-triage", "required_staff": 2, "start": "2026-01-10T08:00:00-05:00", "end": "2026-01-10T12:00:00-05:00"},
+    {"id": "sat-triage-late", "required_staff": 2, "start": "2026-01-10T12:00:00-05:00", "end": "2026-01-10T16:00:00-05:00"},
+    {"id": "sat-walk-in", "required_staff": 2, "start": "2026-01-10T10:00:00-05:00", "end": "2026-01-10T14:00:00-05:00"},
+    {"id": "sun-reception", "required_staff": 2, "start": "2026-01-11T08:00:00-05:00", "end": "2026-01-11T12:00:00-05:00"},
+    {"id": "sun-triage", "required_staff": 2, "start": "2026-01-11T08:00:00-05:00", "end": "2026-01-11T12:00:00-05:00"}
+  ]
+}

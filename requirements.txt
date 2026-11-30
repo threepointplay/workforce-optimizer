@@ -1,10 +1,1 @@
-INPUT: A collection of employees e. A collection of shifts s. Each employee's 
-avaliability, contained in A. Required shift capacity for each shift C. 
-
-OBJECTIVE: Maximize the total number of staffed positions.
-
-CONSTRAINTS: An employee works at most one shift in the scheduling instance. Employees can
-only work shifts for which they are avaliable, i.e. A[e] == True. Shift capacity cannot be exceeded.
-
-OUTPUT: Assignments, unfilled positions, coverage rate, and whether full coverage is possible. 
-Optimal coverage is not neccessarily complete coverage. 
+.
